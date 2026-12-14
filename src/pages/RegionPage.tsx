@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { BehaviorBadge, ElementBadge, RarityBadge } from '../components/Badges';
+import { BossCard } from '../components/BossCard';
 import { useGame } from '../data';
 import { REGIONS, RINGS, maxHp, powerAt } from '../game';
 
@@ -11,6 +12,8 @@ export function RegionPage() {
   if (!region) return <div className="panel">No existe la región «{code}».</div>;
   const species = new Map(catalog.species.map((s) => [s.code, s]));
   const rings = Object.entries(RINGS).sort((a, b) => a[1].order - b[1].order);
+  const bosses = spawns.filter((s) => s.region === code && s.boss);
+  const abilityName = (c: string) => catalog.abilities.find((a) => a.code === c)?.name ?? c;
 
   /** Forma que tiene la criatura a ese nivel (la última que alcanzó). */
   const formAt = (speciesCode: string, level: number) => {
@@ -31,9 +34,13 @@ export function RegionPage() {
         </div>
       </header>
 
+      {bosses.map((b) => (
+        <BossCard key={b.species} spawn={b} species={species.get(b.species)} abilityName={abilityName} />
+      ))}
+
       <div className="ring-grid">
         {rings.map(([ringCode, ring]) => {
-          const list = spawns.filter((s) => s.region === code && s.ring === ringCode);
+          const list = spawns.filter((s) => s.region === code && s.ring === ringCode && !s.boss);
           return (
             <section key={ringCode} className="panel">
               <div className="panel-head">

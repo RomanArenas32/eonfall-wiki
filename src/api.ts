@@ -104,6 +104,10 @@ export interface WildSpawn {
   respawnSeconds: number;
   leashRadius: number;
   aggroRadius: number;
+  /** Jefe suelto (reglas del jefe: BOSS en game.ts). */
+  boss: boolean;
+  /** Forma fija (inicial, era, eon) o null: la que le toca (en los jefes, la final). */
+  stage: string | null;
 }
 
 export class ApiError extends Error {

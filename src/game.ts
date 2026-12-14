@@ -81,6 +81,27 @@ export const BEHAVIORS: Record<string, { name: string; color: string; hint: stri
   agresiva: { name: 'Agresiva', color: '#ef5d5d', hint: 'Te ataca apenas te ve' },
 };
 
+/**
+ * Jefes sueltos: copia de BossRules.cs del cliente (si cambian allá, cambiarlas acá) y de las
+ * recompensas del backend (wild-spawns/domain/rewards.ts).
+ */
+export const BOSS = {
+  hpMultiplier: 15,
+  windupSeconds: 1.5,
+  furyThreshold: 0.5,
+  furyPower: 0.3,
+  adds: 2,
+  experienceMultiplier: 3,
+  essences: 10,
+  eggWeights: 'raro 70% · épico 30%',
+  legendaryEggChance: 0.01,
+};
+
+/** Vida de un jefe: la de su forma final a su nivel × 15. */
+export function bossHp(baseHp: number, level: number): number {
+  return Math.round(maxHp(baseHp, level) * BOSS.hpMultiplier);
+}
+
 export const STAT_NAMES: Record<keyof Stats, string> = {
   hp: 'Vida',
   attack: 'Ataque',

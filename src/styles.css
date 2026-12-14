@@ -158,6 +158,12 @@ code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; font-si
 .note-list li:last-child { border-bottom: none; }
 .note-list a { color: var(--text); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
+/* ---------- Jefes ---------- */
+.boss-card { border-color: #7a2b2b; background: linear-gradient(180deg, #2a1d24, var(--panel)); }
+.boss-card h3 a { color: #ff9a8a; }
+.boss-rules { margin: 0.6rem 0 0; padding-left: 1.2rem; color: #d6d3e2; line-height: 1.5; }
+.boss-line { color: #ff9a8a; }
+
 @media (max-width: 900px) {
   .layout { flex-direction: column; }
   .sidebar { width: auto; height: auto; position: static; }

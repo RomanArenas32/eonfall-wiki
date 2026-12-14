@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { WildSpawn } from '../api';
 import { BehaviorBadge, ElementBadge } from '../components/Badges';
@@ -25,7 +26,12 @@ export function MapPage() {
       ),
     },
     { key: 'levels', label: 'Niveles', align: 'right', sort: (s) => s.minLevel * 100 + s.maxLevel, render: (s) => `${s.minLevel}–${s.maxLevel}` },
-    { key: 'behavior', label: 'Conducta', sort: (s) => s.behavior, render: (s) => <BehaviorBadge code={s.behavior} /> },
+    {
+      key: 'behavior',
+      label: 'Conducta',
+      sort: (s) => (s.boss ? 'z' : s.behavior),
+      render: (s) => (s.boss ? <span className="badge" style={{ '--c': '#e1322d' } as CSSProperties}>👑 Jefe</span> : <BehaviorBadge code={s.behavior} />),
+    },
     { key: 'count', label: 'Grupos', align: 'right', title: 'Grupos a la vez × criaturas por grupo', sort: (s) => s.count * s.groupSize, render: (s) => `${s.count} × ${s.groupSize}` },
     { key: 'respawn', label: 'Reaparece', align: 'right', sort: (s) => s.respawnSeconds, render: (s) => `${s.respawnSeconds}s` },
     { key: 'aggro', label: 'Ataca a', align: 'right', title: 'Distancia a la que ataca al jugador', sort: (s) => s.aggroRadius, render: (s) => (s.aggroRadius ? `${s.aggroRadius} m` : '—') },
@@ -46,7 +52,8 @@ export function MapPage() {
           const list = spawns.filter((s) => s.region === code);
           const min = Math.min(...list.map((s) => s.minLevel));
           const max = Math.max(...list.map((s) => s.maxLevel));
-          const species = [...new Set(list.map((s) => s.species))];
+          const species = [...new Set(list.filter((s) => !s.boss).map((s) => s.species))];
+          const boss = list.find((s) => s.boss);
           return (
             <Link key={code} to={`/mapas/${code}`} className="panel region-card">
               <div className="panel-head">
@@ -57,6 +64,7 @@ export function MapPage() {
                 Al {region.side} · niveles {list.length ? `${min}–${max}` : '—'}
               </p>
               <p className="small">{species.map((s) => name.get(s) ?? s).join(' · ') || 'Sin criaturas todavía'}</p>
+              {boss && <p className="small boss-line">👑 Jefe: {name.get(boss.species) ?? boss.species} (nv {boss.minLevel})</p>}
             </Link>
           );
         })}
